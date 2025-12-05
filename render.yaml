@@ -1,0 +1,16 @@
+
+services:
+  - type: web_service
+    name: finguardai-web
+    env: docker
+    repo: https://github.com/<YOUR_USERNAME>/FinGuardAI.git
+    branch: main
+    buildCommand: ""
+    startCommand: "gunicorn --bind 0.0.0.0:5000 app:app --workers 2"
+    plan: free
+    autoDeploy: true
+    region: oregon
+    healthCheckPath: /
+    envVars:
+      - key: FLASK_SECRET
+        value: "CHANGE_THIS"
